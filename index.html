@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+        
+        body {
+            background-color: #e6f7ff; /* Changed to Light Blue */
+            background-image: radial-gradient(#cce0ff 1px, transparent 1px); /* Blue dots */
+            background-size: 20px 20px;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #005c99; /* Changed to Deep Blue */
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px white;
+        }
+
+        p.subtitle {
+            color: #555;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* The Grid Layout */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+            padding-bottom: 50px;
+        }
+
+        /* The Flip Card Container */
+        .card {
+            background-color: transparent;
+            width: 100%;
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        /* The Inner Container */
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        .card.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Shared styles for Front and Back */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Front specific styling */
+        .card-front {
+            color: black;
+        }
+
+        .polaroid-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #005c99; /* Changed to Deep Blue */
+        }
+
+        /* Back specific styling */
+        .card-back {
+            background-color: #008ae6; /* Changed to Bright Blue */
+            color: white;
+            transform: rotateY(180deg);
+            padding: 20px;
+        }
+
+        .card-back h2 {
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .card-back p {
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border: 2px solid #005c99; /* Changed to Deep Blue */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>For My Valentine</h1>
+    <h2>Reasons I love you</h2>
+    <p class="subtitle">Click a card to reveal a secret... 💙</p>
+
+    <div class="gallery">
+
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="https://i.postimg.cc/C1B2yKQd/Whats-App-Image-2026-02-13-at-22-14-54.jpg" alt="Memory 1" class="polaroid-img">
+                    <div class="caption">Tap to flip 💙</div>
+                </div>
+                <div class="card-back">
+                    <h2>Your Smile and your voice</h2>
+                    <p>It literally lights up the entire room. Whenever I'm having a bad day, seeing you smile and hearing your voice fixes everything.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                     <img src="https://i.postimg.cc/RZjmNjxf/Whats-App-Image-2026-02-13-at-22-34-06.jpg" alt="Memory 2" class="polaroid-img">
+                    <div class="caption">Tap to flip 💙</div>
+                </div>
+                <div class="card-back">
+                    <h2>Your Liveliness</h2>
+                    <p>I love how you are lively you usually are. You make every moment worth living.I'll always adore all the happy moments that we've had and will have .</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                     <img src="https://i.postimg.cc/YShxysvV/Whats-App-Image-2026-02-13-at-22-40-31.jpg" alt="Memory 3" class="polaroid-img">
+                    <div class="caption">Tap to flip 💙</div>
+                </div>
+                <div class="card-back">
+                    <h2>Your Company</h2>
+                    <p>I really love when we are together , even when we are just chilling at your place . Every moment with you feels special. I always look forward to seeing you everytime after being in school</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/mc0zie.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+
+        // Function to flip the card
+        function flipCard(card) {
+            card.classList.toggle('is-flipped');
+        }
+
+        // Function to play/pause music
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const btn = document.querySelector('.music-btn');
+            
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = "⏸️"; 
+            } else {
+                audio.pause();
+                btn.innerHTML = "🎵"; 
+            }
+        }
+    </script>
+    <div class="final-note-container" style="text-align: center; padding: 40px 20px; background: #fff; margin-top: 0;">
+        <h3 style="font-size: 1.5rem; color: #c08081; margin-bottom: 15px;">One Last Thing...</h3>
+        <p style="max-width: 500px; margin: 0 auto; font-style: italic; color: #555;">
+            "Happy Valentine’s Day, my love.
+
+I wanted to make you something different this year something that wasn't just bought from a store, but built from scratch, line by line, just for you.
+
+You are the best thing that has ever happened to me. You are my patience when I’m frustrated, my laughter when I’m tired, and the most beautiful part of every single day.
+
+Thank you for being my partner, my best friend, and my favorite person to waste time with. I love you more than this little website could ever explain."
+        </p>
+        <div style="margin-top: 20px; font-size: 2rem;">❤️</div>
+    </div>
+</body>
+</html>
